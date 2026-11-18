@@ -304,9 +304,7 @@ class mnist_dataset(Dataset):
         diff_I_img = torch.abs(diff_I_img)  # 计算幅度
         diff_I_img = (diff_I_img - diff_I_img.min()) / (diff_I_img.max() - diff_I_img.min())  # 归一化到 [0, 1]
 
-        # 归一化相位图到[-π, π]范围
-        phase_img = torch.remainder(phase_img, 2 * math.pi)  # 确保在0-2π范围内
-        phase_img = (phase_img / math.pi) - 1
+
 
         # 应用缩放变换
         diff_I_img = self.transform(diff_I_img)
